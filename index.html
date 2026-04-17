@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Scientific Temper in Motion — Article 51A(h)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#090909;
+  --surface:#111111;
+  --surface2:#181818;
+  --white:#F5F3EE;
+  --white-dim:rgba(245,243,238,0.6);
+  --gold:#F5A623;
+  --gold-dim:rgba(245,166,35,0.15);
+  --gold-glow:rgba(245,166,35,0.35);
+  --gold-subtle:rgba(245,166,35,0.07);
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;line-height:1.6}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.25rem 2.5rem;border-bottom:0.5px solid rgba(245,166,35,0.12);background:rgba(9,9,9,0.85);backdrop-filter:blur(12px)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.12em;color:var(--gold)}
+.nav-tag{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--white-dim);letter-spacing:0.08em}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 2.5rem 4rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(245,166,35,0.04) 0%,transparent 70%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(245,166,35,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(245,166,35,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:1.5rem;opacity:0;animation:fadeUp 0.8s ease 0.2s forwards}
+.hero-headline{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,10vw,9rem);line-height:0.92;letter-spacing:0.02em;color:var(--white);margin-bottom:1.5rem;opacity:0;animation:fadeUp 0.9s ease 0.4s forwards}
+.hero-headline span{color:var(--gold)}
+.hero-sub{max-width:520px;font-size:clamp(0.9rem,1.5vw,1.05rem);color:var(--white-dim);line-height:1.7;margin-bottom:2.5rem;opacity:0;animation:fadeUp 0.9s ease 0.6s forwards}
+.hero-cta{display:inline-flex;align-items:center;gap:0.6rem;padding:0.85rem 2rem;border:1px solid var(--gold);color:var(--gold);font-family:'DM Mono',monospace;font-size:0.75rem;letter-spacing:0.15em;cursor:pointer;background:transparent;text-decoration:none;transition:all 0.3s ease;position:relative;overflow:hidden;opacity:0;animation:fadeUp 0.9s ease 0.8s forwards}
+.hero-cta::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateY(100%);transition:transform 0.3s ease}
+.hero-cta:hover::before{transform:translateY(0)}
+.hero-cta:hover{color:var(--black)}
+.hero-cta span{position:relative;z-index:1}
+.hero-cta .arrow{position:relative;z-index:1;transition:transform 0.3s ease}
+.hero-cta:hover .arrow{transform:translateY(4px)}
+.hero-stat-bar{display:flex;gap:3rem;margin-top:5rem;padding-top:2rem;border-top:0.5px solid rgba(245,243,238,0.08);opacity:0;animation:fadeUp 0.9s ease 1s forwards}
+.stat{display:flex;flex-direction:column;gap:0.2rem}
+.stat-val{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);letter-spacing:0.05em}
+.stat-lbl{font-family:'DM Mono',monospace;font-size:0.62rem;color:var(--white-dim);letter-spacing:0.12em;text-transform:uppercase}
+
+/* MANDATE */
+.mandate{padding:7rem 2.5rem;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;background:var(--surface);border-top:0.5px solid rgba(245,166,35,0.1);border-bottom:0.5px solid rgba(245,166,35,0.1)}
+.mandate-article{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--gold);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.2rem}
+.mandate-quote{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.6rem,3.5vw,2.6rem);line-height:1.2;max-width:820px;color:var(--white);margin-bottom:2.5rem;letter-spacing:0.02em}
+.mandate-quote em{font-style:normal;color:var(--gold)}
+.mandate-divider{width:80px;height:1px;background:var(--gold);margin:0 auto 2rem}
+.mandate-statement{max-width:560px;font-size:0.95rem;color:var(--white-dim);line-height:1.75;font-style:italic}
+
+/* PROJECT */
+.project{padding:7rem 2.5rem;position:relative;overflow:hidden}
+.project-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.project-label{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--gold);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1rem}
+.project-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,6vw,5rem);line-height:0.95;margin-bottom:1.5rem;letter-spacing:0.02em}
+.project-title span{color:var(--gold)}
+.project-reform{margin:2rem 0;padding:1.25rem 1.5rem;border-left:2px solid var(--gold);background:var(--gold-subtle)}
+.project-reform p{font-size:0.9rem;color:var(--white-dim);line-height:1.7;font-style:italic}
+.project-specs{display:flex;flex-direction:column;gap:1.5rem;margin-top:2rem}
+.spec{display:flex;flex-direction:column;gap:0.4rem}
+.spec-head{display:flex;align-items:center;gap:0.6rem;font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--gold);letter-spacing:0.12em;text-transform:uppercase}
+.spec-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;flex-shrink:0}
+.spec-body{font-size:0.9rem;color:var(--white-dim);line-height:1.65;padding-left:1.1rem}
+.project-visual{position:relative;background:var(--surface);border:0.5px solid rgba(245,166,35,0.2);overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.solar-car-svg{width:90%;height:90%}
+
+/* PROCESS */
+.process{padding:7rem 2.5rem;background:var(--surface2);border-top:0.5px solid rgba(245,166,35,0.1)}
+.process-inner{max-width:900px;margin:0 auto}
+.section-label{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--gold);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:3rem;text-align:center}
+.timeline{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;position:relative}
+.timeline::before{content:'';position:absolute;top:28px;left:calc(16.66% + 1px);right:calc(16.66% + 1px);height:1px;background:linear-gradient(90deg,var(--gold),rgba(245,166,35,0.3),var(--gold));z-index:0}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.2rem;position:relative;z-index:1}
+.step-num{width:56px;height:56px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--gold);background:var(--surface2);position:relative}
+.step-num::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--gold-subtle)}
+.step-phase{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--gold);letter-spacing:0.15em;text-transform:uppercase}
+.step-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.04em;color:var(--white)}
+.step-desc{font-size:0.85rem;color:var(--white-dim);line-height:1.65;max-width:200px}
+
+/* FOOTER */
+footer{padding:2.5rem 2.5rem;border-top:2px solid var(--gold);background:var(--surface);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.12em;color:var(--gold)}
+.footer-info{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--white-dim);letter-spacing:0.06em;line-height:1.7}
+.footer-badge{font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--gold);border:0.5px solid rgba(245,166,35,0.4);padding:0.3rem 0.7rem;letter-spacing:0.1em}
+
+/* SECTION ENTRY ANIMATIONS */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.15s}
+.reveal-delay-2{transition-delay:0.3s}
+.reveal-delay-3{transition-delay:0.45s}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulseGold{0%,100%{box-shadow:0 0 0 0 var(--gold-glow)}50%{box-shadow:0 0 20px 4px var(--gold-glow)}}
+
+.hero-cta{animation:fadeUp 0.9s ease 0.8s forwards,pulseGold 3s ease 1.8s infinite}
+.hero-cta:hover{animation:none;box-shadow:0 0 0 0}
+
+/* VISION */
+.vision{padding:7rem 2.5rem;background:var(--black);border-top:0.5px solid rgba(245,166,35,0.1);position:relative;overflow:hidden}
+.vision::before{content:'';position:absolute;top:0;right:0;width:40%;height:100%;background:radial-gradient(ellipse 80% 60% at 100% 50%,rgba(245,166,35,0.03) 0%,transparent 70%);pointer-events:none}
+.vision-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:6rem;align-items:start}
+.vision-left{}
+.vision-label{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--gold);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1rem}
+.vision-headline{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,5vw,4rem);line-height:0.95;letter-spacing:0.02em;margin-bottom:2rem}
+.vision-headline span{color:var(--gold)}
+.vision-body{display:flex;flex-direction:column;gap:1.25rem}
+.vision-body p{font-size:0.95rem;color:var(--white-dim);line-height:1.8}
+.vision-body p strong{color:var(--white);font-weight:500}
+.vision-mission{margin-top:2rem;padding:1.5rem;border:0.5px solid rgba(245,166,35,0.3);background:var(--gold-subtle);position:relative}
+.vision-mission::before{content:'MISSION';font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--gold);letter-spacing:0.2em;position:absolute;top:-0.5rem;left:1rem;background:var(--black);padding:0 0.4rem}
+.vision-mission p{font-size:0.95rem;color:var(--white);line-height:1.75;font-style:italic}
+.vision-51a{margin-top:1.5rem;display:flex;align-items:flex-start;gap:0.8rem}
+.vision-51a-tag{font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--gold);letter-spacing:0.1em;border:0.5px solid rgba(245,166,35,0.4);padding:0.25rem 0.5rem;white-space:nowrap;margin-top:0.15rem;flex-shrink:0}
+.vision-51a p{font-size:0.82rem;color:var(--white-dim);line-height:1.65}
+
+/* MANUFACTURING MANDATE / LOGBOOK */
+.logbook{padding:7rem 2.5rem;background:var(--surface);border-top:0.5px solid rgba(245,166,35,0.1)}
+.logbook-inner{max-width:1100px;margin:0 auto}
+.logbook-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem;flex-wrap:wrap;gap:1.5rem}
+.logbook-title-group{}
+.logbook-eyebrow{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--gold);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.6rem}
+.logbook-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,5vw,4rem);line-height:0.95;letter-spacing:0.02em}
+.logbook-title span{color:var(--gold)}
+.logbook-stamp{font-family:'DM Mono',monospace;font-size:0.62rem;color:rgba(245,166,35,0.5);border:0.5px solid rgba(245,166,35,0.2);padding:0.4rem 0.8rem;letter-spacing:0.1em;transform:rotate(-2deg);display:inline-block}
+.logbook-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto;gap:1rem;margin-bottom:2rem}
+.photo-slot{background:var(--surface2);border:0.5px solid rgba(245,166,35,0.15);overflow:hidden;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:border-color 0.3s ease}
+.photo-slot:hover{border-color:rgba(245,166,35,0.5)}
+.photo-slot:hover .slot-overlay{opacity:1}
+.photo-slot--large{grid-column:span 7;aspect-ratio:16/10}
+.photo-slot--tall{grid-column:span 5;aspect-ratio:3/4;grid-row:span 1}
+.photo-slot--wide{grid-column:span 4;aspect-ratio:4/3}
+.photo-slot--med{grid-column:span 4;aspect-ratio:4/3}
+.photo-slot--sq{grid-column:span 4;aspect-ratio:1/1}
+.slot-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.8rem;padding:1.5rem;width:100%;height:100%;position:relative;z-index:1}
+.slot-icon{width:36px;height:36px;border:0.5px solid rgba(245,166,35,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.slot-icon svg{width:16px;height:16px;stroke:rgba(245,166,35,0.5);fill:none;stroke-width:1.5}
+.slot-num{font-family:'DM Mono',monospace;font-size:0.6rem;color:rgba(245,166,35,0.4);letter-spacing:0.15em}
+.slot-hint{font-family:'DM Mono',monospace;font-size:0.62rem;color:rgba(245,243,238,0.25);letter-spacing:0.08em;text-align:center;line-height:1.5}
+.slot-corner{position:absolute;width:10px;height:10px;border-color:rgba(245,166,35,0.25)}
+.slot-corner--tl{top:8px;left:8px;border-top:0.5px solid;border-left:0.5px solid}
+.slot-corner--tr{top:8px;right:8px;border-top:0.5px solid;border-right:0.5px solid}
+.slot-corner--bl{bottom:8px;left:8px;border-bottom:0.5px solid;border-left:0.5px solid}
+.slot-corner--br{bottom:8px;right:8px;border-bottom:0.5px solid;border-right:0.5px solid}
+.slot-overlay{position:absolute;inset:0;background:rgba(245,166,35,0.04);opacity:0;transition:opacity 0.3s ease;z-index:0}
+.logbook-caption{padding:1.25rem 1.5rem;border-left:2px solid var(--gold);background:var(--gold-subtle);margin-bottom:2.5rem}
+.logbook-caption p{font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--white-dim);letter-spacing:0.05em;line-height:1.7}
+.logbook-caption span{color:var(--gold)}
+.logbook-bottom{display:flex;align-items:center;gap:1.5rem;padding-top:2rem;border-top:0.5px solid rgba(245,243,238,0.06)}
+.logbook-51a{font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--gold);letter-spacing:0.12em;border:0.5px solid rgba(245,166,35,0.3);padding:0.3rem 0.7rem;white-space:nowrap}
+.logbook-axiom{font-size:0.85rem;color:var(--white-dim);line-height:1.6;font-style:italic}
+.logbook-axiom strong{color:var(--white);font-style:normal;font-weight:500}
+
+/* RESPONSIVE additions */
+@media(max-width:768px){
+  .vision-inner{grid-template-columns:1fr;gap:3rem}
+  .vision::before{display:none}
+  .logbook{padding:4rem 1.25rem}
+  .vision{padding:4rem 1.25rem}
+  .logbook-grid{grid-template-columns:1fr 1fr;gap:0.75rem}
+  .photo-slot--large{grid-column:span 2}
+  .photo-slot--tall{grid-column:span 2;aspect-ratio:16/9}
+  .photo-slot--wide,.photo-slot--med,.photo-slot--sq{grid-column:span 1}
+  .logbook-header{flex-direction:column;align-items:flex-start}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:1rem 1.25rem}
+  .hero{padding:7rem 1.25rem 3rem}
+  .hero-stat-bar{gap:1.5rem}
+  .mandate{padding:4rem 1.25rem}
+  .project{padding:4rem 1.25rem}
+  .project-inner{grid-template-columns:1fr;gap:2.5rem}
+  .process{padding:4rem 1.25rem}
+  .timeline{grid-template-columns:1fr;gap:2.5rem}
+  .timeline::before{display:none}
+  footer{padding:2rem 1.25rem;flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">51A(h) x Engineering</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-eyebrow">Article 51A(h) · Indian Constitution · Fundamental Duty</div>
+  <h1 class="hero-headline">Scientific<br/><span>Temper</span><br/>in Motion.</h1>
+  <p class="hero-sub">A digital manifestation of Article 51A(h). I built this platform to document the engineering of a sustainable future.</p>
+  <a href="#mandate" class="hero-cta">
+    <span>Scroll to Explore</span>
+    <span class="arrow">↓</span>
+  </a>
+  <div class="hero-stat-bar">
+    <div class="stat"><div class="stat-val">51A</div><div class="stat-lbl">Constitutional Clause</div></div>
+    <div class="stat"><div class="stat-val">4</div><div class="stat-lbl">Core Disciplines</div></div>
+    <div class="stat"><div class="stat-val">∞</div><div class="stat-lbl">Spirit of Reform</div></div>
+  </div>
+</section>
+
+<!-- MANDATE -->
+<section class="mandate" id="mandate">
+  <div class="mandate-article reveal">Article 51A(h) · Fundamental Duties of India</div>
+  <p class="mandate-quote reveal reveal-delay-1">
+    "It shall be the duty of every citizen of India to develop the <em>scientific temper</em>, humanism and the <em>spirit of inquiry and reform</em>."
+  </p>
+  <div class="mandate-divider reveal reveal-delay-2"></div>
+  <p class="mandate-statement reveal reveal-delay-2">
+    As a Mechanical Engineering student, I interpret "Scientific Temper" as the bridge between theoretical physics and functional machinery. This website is my submission — and my proof of work.
+  </p>
+</section>
+
+<!-- PROJECT -->
+<section class="project" id="project">
+  <div class="project-inner">
+    <div>
+      <div class="project-label reveal">Featured Project</div>
+      <h2 class="project-title reveal reveal-delay-1">World<br/><span>Solar</span><br/>Challenge.</h2>
+      <div class="project-reform reveal reveal-delay-2">
+        <p>"This project fulfills the Spirit of Reform by challenging the status quo of fossil fuel mobility — engineering clean kinetics from first principles."</p>
+      </div>
+      <div class="project-specs">
+        <div class="spec reveal reveal-delay-1">
+          <div class="spec-body">The Bridgestone World Solar Challenge is a premier international competition where teams design and race solar-powered cars across approximately 3,000 km from Darwin to Adelaide in Australia. Held biennially, it challenges students and innovators to push the boundaries of energy efficiency, aerodynamics, and sustainable mobility, making it one of the most prestigious platforms for advancing solar vehicle technology.</div>
+        </div>
+        <div class="spec reveal reveal-delay-2">
+          <div class="spec-body">India has seen a growing presence in the Bridgestone World Solar Challenge, with a handful of student-led teams—such as those from  IIT Madras,  RVCE Banglore and MIT—participating over the years. While the number remains relatively small compared to global participation, each entry represents a significant step for India in advanced automotive and renewable energy innovation. Our participation is crucial as it builds hands-on expertise, fosters indigenous engineering capabilities, and positions us to compete in the future of sustainable mobility.</div>
+        </div>
+      </div>
+    </div>
+    <div class="project-visual reveal reveal-delay-1" id="parallax-container">
+      <svg class="solar-car-svg" id="car-svg" viewBox="0 0 400 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="200" cy="240" rx="160" ry="8" fill="rgba(245,166,35,0.05)"/>
+        <ellipse cx="200" cy="238" rx="140" ry="5" fill="rgba(0,0,0,0.4)"/>
+        <circle cx="110" cy="220" r="24" stroke="#F5A623" stroke-width="1.5" fill="#111"/>
+        <circle cx="110" cy="220" r="14" stroke="rgba(245,166,35,0.3)" stroke-width="1" fill="#090909"/>
+        <circle cx="110" cy="220" r="4" fill="#F5A623"/>
+        <circle cx="290" cy="220" r="24" stroke="#F5A623" stroke-width="1.5" fill="#111"/>
+        <circle cx="290" cy="220" r="14" stroke="rgba(245,166,35,0.3)" stroke-width="1" fill="#090909"/>
+        <circle cx="290" cy="220" r="4" fill="#F5A623"/>
+        <path d="M60 215 L70 170 Q110 130 200 125 Q290 120 330 160 L340 215 Z" fill="#181818" stroke="rgba(245,166,35,0.3)" stroke-width="1"/>
+        <path d="M120 170 Q160 125 200 118 Q245 112 270 138 L275 170 Z" fill="#111" stroke="#F5A623" stroke-width="1"/>
+        <path d="M125 168 Q162 128 200 122 Q244 115 268 140 L272 168 Z" fill="rgba(245,166,35,0.04)" stroke="none"/>
+        <path d="M75 178 L325 175 L328 195 L72 198 Z" fill="#0d0d0d" stroke="rgba(245,166,35,0.25)" stroke-width="0.75"/>
+        <line x1="113" y1="175" x2="112" y2="198" stroke="rgba(245,166,35,0.15)" stroke-width="0.5"/>
+        <line x1="151" y1="175" x2="150" y2="198" stroke="rgba(245,166,35,0.15)" stroke-width="0.5"/>
+        <line x1="189" y1="175" x2="188" y2="197" stroke="rgba(245,166,35,0.15)" stroke-width="0.5"/>
+        <line x1="227" y1="175" x2="226" y2="197" stroke="rgba(245,166,35,0.15)" stroke-width="0.5"/>
+        <line x1="265" y1="175" x2="264" y2="197" stroke="rgba(245,166,35,0.15)" stroke-width="0.5"/>
+        <line x1="303" y1="175" x2="303" y2="197" stroke="rgba(245,166,35,0.15)" stroke-width="0.5"/>
+        <line x1="75" y1="186" x2="325" y2="185" stroke="rgba(245,166,35,0.12)" stroke-width="0.5"/>
+        <rect x="153" y="177" width="35" height="17" rx="1" fill="rgba(245,166,35,0.06)" stroke="none"/>
+        <rect x="229" y="177" width="35" height="17" rx="1" fill="rgba(245,166,35,0.06)" stroke="none"/>
+        <circle cx="340" cy="50" r="18" fill="rgba(245,166,35,0.08)" stroke="rgba(245,166,35,0.25)" stroke-width="0.75"/>
+        <circle cx="340" cy="50" r="10" fill="rgba(245,166,35,0.15)" stroke="rgba(245,166,35,0.5)" stroke-width="0.75"/>
+        <circle cx="340" cy="50" r="4" fill="rgba(245,166,35,0.8)"/>
+        <g stroke="rgba(245,166,35,0.25)" stroke-width="0.75">
+          <line x1="340" y1="20" x2="340" y2="27"/>
+          <line x1="340" y1="73" x2="340" y2="80"/>
+          <line x1="310" y1="50" x2="317" y2="50"/>
+          <line x1="363" y1="50" x2="370" y2="50"/>
+          <line x1="319" y1="29" x2="324" y2="34"/>
+          <line x1="356" y1="66" x2="361" y2="71"/>
+          <line x1="361" y1="29" x2="356" y2="34"/>
+          <line x1="319" y1="66" x2="324" y2="61"/>
+        </g>
+        <line x1="326" y1="65" x2="240" y2="183" stroke="rgba(245,166,35,0.12)" stroke-width="1" stroke-dasharray="4 6"/>
+        <path d="M60 215 L70 200 L80 215" fill="#F5A623" opacity="0.4"/>
+        <line x1="110" y1="150" x2="60" y2="100" stroke="rgba(245,166,35,0.3)" stroke-width="0.5" stroke-dasharray="3 4"/>
+        <text x="12" y="97" font-family="monospace" font-size="8" fill="rgba(245,166,35,0.7)">CFRP</text>
+        <text x="12" y="107" font-family="monospace" font-size="7" fill="rgba(245,243,238,0.4)">Chassis</text>
+        <line x1="210" y1="130" x2="195" y2="75" stroke="rgba(245,166,35,0.3)" stroke-width="0.5" stroke-dasharray="3 4"/>
+        <text x="162" y="72" font-family="monospace" font-size="8" fill="rgba(245,166,35,0.7)">GaAs PV</text>
+        <text x="162" y="82" font-family="monospace" font-size="7" fill="rgba(245,243,238,0.4)">32.5% eff.</text>
+        <line x1="280" y1="155" x2="310" y2="90" stroke="rgba(245,166,35,0.3)" stroke-width="0.5" stroke-dasharray="3 4"/>
+        <text x="308" y="87" font-family="monospace" font-size="8" fill="rgba(245,166,35,0.7)">Cd ≤0.12</text>
+        <text x="308" y="97" font-family="monospace" font-size="7" fill="rgba(245,243,238,0.4)">Aero</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS TIMELINE -->
+<section class="process" id="process">
+  <div class="process-inner">
+    <div class="section-label reveal">The Scientific Process</div>
+    <div class="timeline">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-phase">Inquiry</div>
+        <div class="step-title">Design</div>
+        <div class="step-desc">Curiosity-driven research. First principles thinking. Hypothesis-led sketches. Systems mapping and constraint analysis.</div>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <div class="step-num">02</div>
+        <div class="step-phase">Scientific Temper</div>
+        <div class="step-title">Build</div>
+        <div class="step-desc">Rigorous fabrication. Engineering tolerances. Material science in practice. Iterative prototyping under real-world loads.</div>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-num">03</div>
+        <div class="step-phase">Reform</div>
+        <div class="step-title">Testing</div>
+        <div class="step-desc">Empirical validation. Data-informed refinement. Challenge the assumptions. Publish findings. Inspire replication.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="vision" id="vision">
+  <div class="vision-inner">
+    <div class="vision-left">
+      <div class="vision-label reveal">The Vision</div>
+      <h2 class="vision-headline reveal reveal-delay-1">Why <span>Manufacturing</span><br/>Matters.</h2>
+    </div>
+    <div class="vision-right">
+      <div class="vision-body reveal">
+        <p>I have always questioned <strong>India's manufacturing trajectory.</strong> While we host global giants like Airbus, Boeing, and Apple, the spirit of homegrown, high-tech manufacturing has often been sidelined by the software boom.</p>
+        <p>I believe that while software is vital, <strong>manufacturing is the harder, more essential climb</strong> for a nation's true prosperity.</p>
+        <p>Article 51A(h) mandates the 'spirit of reform.' To me, this reform means <strong>shifting our mindset from being service-providers to being builders.</strong> This belief led me to form a team for the World Solar Challenge.</p>
+        <p>We aren't just building a car — we are exercising our <strong>constitutional duty</strong> to prove that India can engineer, manufacture, and lead in global high-tech hardware.</p>
+      </div>
+      <div class="vision-mission reveal reveal-delay-1">
+        <p>"My mission is simple: To enhance India's prosperity by proving our manufacturing capacity."</p>
+      </div>
+      <div class="vision-51a reveal reveal-delay-2">
+        <span class="vision-51a-tag">51A(h)</span>
+        <p>Building hardware is the ultimate form of Scientific Temper. Every weld, every composite layup, every circuit trace is a hypothesis tested against the physical world — no simulation can substitute.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANUFACTURING MANDATE / LOGBOOK -->
+<section class="logbook" id="logbook">
+  <div class="logbook-inner">
+    <div class="logbook-header reveal">
+      <div class="logbook-title-group">
+        <div class="logbook-eyebrow">The Manufacturing Mandate</div>
+        <h2 class="logbook-title">Engineering<br/><span>Logbook.</span></h2>
+      </div>
+      <div class="logbook-stamp">WSC · BUILD LOG · 2026</div>
+    </div>
+
+    <div class="logbook-grid reveal reveal-delay-1">
+      <!-- Slot 1 — Large hero photo -->
+      <div class="photo-slot photo-slot--large">
+        <div class="slot-corner slot-corner--tl"></div>
+        <div class="slot-corner slot-corner--tr"></div>
+        <div class="slot-corner slot-corner--bl"></div>
+        <div class="slot-corner slot-corner--br"></div>
+        <div class="slot-overlay"></div>
+        <div class="slot-inner">
+		<img style="width: 100%; height: 100%; object-fit: cover; object-position: top;" src="images/hod.jpeg">
+        </div>
+      </div>
+      <!-- Slot 2 — Tall side photo -->
+      <div class="photo-slot photo-slot--tall">
+        <div class="slot-corner slot-corner--tl"></div>
+        <div class="slot-corner slot-corner--tr"></div>
+        <div class="slot-corner slot-corner--bl"></div>
+        <div class="slot-corner slot-corner--br"></div>
+        <div class="slot-overlay"></div>
+        <div class="slot-inner">
+          <img style="width: 100%; height: 100%; object-fit: cover; object-position: top;" src="images/raj.jpeg">
+        </div>
+      </div>
+      <!-- Slot 3 -->
+      <div class="photo-slot photo-slot--wide">
+        <div class="slot-corner slot-corner--tl"></div>
+        <div class="slot-corner slot-corner--tr"></div>
+        <div class="slot-corner slot-corner--bl"></div>
+        <div class="slot-corner slot-corner--br"></div>
+        <div class="slot-overlay"></div>
+        <div class="slot-inner">
+		<img style="width: 100%; height: 100%; object-fit: cover; object-position: top;" src="images/team1.jpeg">
+        </div>
+      </div>
+      <!-- Slot 4 -->
+      <div class="photo-slot photo-slot--med">
+        <div class="slot-corner slot-corner--tl"></div>
+        <div class="slot-corner slot-corner--tr"></div>
+        <div class="slot-corner slot-corner--bl"></div>
+        <div class="slot-corner slot-corner--br"></div>
+        <div class="slot-overlay"></div>
+        <div class="slot-inner">
+          <img style="width: 100%; height: 100%; object-fit: cover; object-position: top;" src="images/riju.jpeg">
+        </div>
+      </div>
+      <!-- Slot 5 -->
+      <div class="photo-slot photo-slot--sq">
+        <div class="slot-corner slot-corner--tl"></div>
+        <div class="slot-corner slot-corner--tr"></div>
+        <div class="slot-corner slot-corner--bl"></div>
+        <div class="slot-corner slot-corner--br"></div>
+        <div class="slot-overlay"></div>
+        <div class="slot-inner">
+          <img style="width: 100%; height: 100%; object-fit: cover; object-position: top;" src="images/iitm.jpeg">
+        </div>
+      </div>
+    </div>
+
+    <div class="logbook-caption reveal">
+      <p>The Spirit of Inquiry: Team <span>VIDYUT</span> building for the World Solar Challenge. We have only just begun, driven by bold ambitions. Worth every compromise and sacfrice.</p>
+    </div>
+
+    <div class="logbook-bottom reveal reveal-delay-1">
+      <div class="logbook-51a">ELON MUSK</div>
+      <p class="logbook-axiom"><strong>Engineering is the closet thing to magic that exists in real world.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">POTULA SATHVIK</div>
+  <div class="footer-info">
+    GITAM School of Core Engineering<br/>
+    The Indian Constitution
+  </div>
+  <div class="footer-badge">2025533441</div>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('visible'); }
+  });
+},{threshold:0.12});
+reveals.forEach(el => observer.observe(el));
+
+const parallaxContainer = document.getElementById('parallax-container');
+const carSvg = document.getElementById('car-svg');
+if(parallaxContainer && carSvg){
+  window.addEventListener('scroll', () => {
+    const rect = parallaxContainer.getBoundingClientRect();
+    const center = rect.top + rect.height / 2;
+    const viewCenter = window.innerHeight / 2;
+    const offset = (center - viewCenter) * 0.06;
+    carSvg.style.transform = `translateY(${offset}px)`;
+  });
+}
+
+document.querySelector('.hero-cta')?.addEventListener('click', e => {
+  e.preventDefault();
+  document.querySelector('#mandate')?.scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>
